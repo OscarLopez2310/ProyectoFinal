@@ -1,4 +1,5 @@
 package co.edu.uptc.Modelo;
+import java.lang.invoke.LambdaConversionException;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.ChronoField;
@@ -74,36 +75,28 @@ public class Reserva { //INCOMPLETA
         return penalidad;
     }
 
-    /*public LocalTime getFin(){
-        LocalTime horaInicio = fecha_Y_Hora_Reserva.toLocalTime();
-        LocalTime duracion = servicio.getDuracion();
-        LocalTime fin = horaInicio+duracion;
+    public LocalDateTime getFin(){
+        return fecha_Y_Hora_Reserva.plusMinutes(servicio.getDuracion());
     }
 
     public boolean seCruzan(Reserva reservaNueva){
+        LocalDateTime inicioA = this.fecha_Y_Hora_Reserva;
+        LocalDateTime finA = this.getFin();
 
-        if (idReserva.equalsIgnoreCase(reservaNueva.getIdReserva())
-                || !estadoReserva.equals(EstadoReserva.CANCELADA)
-                || !reservaNueva.getEstadoReserva().equals(EstadoReserva.CANCELADA)
-                ||mesa.getIdmesa().equalsIgnoreCase(reservaNueva.getIdReserva())){
+        LocalDateTime inicioB = reservaNueva.getFecha_Y_Hora_Reserva();
+        LocalDateTime finB = reservaNueva.getFin();
 
-            LocalTime horaIniReservaActual = fecha_Y_Hora_Reserva.toLocalTime();
-            LocalTime horaIniReservaNueva = reservaNueva.getFecha_Y_Hora_Reserva().toLocalTime();
-            if (horaIniReservaActual.isBefore(reservaNueva.getFin()) && horaIniReservaNueva.isBefore(getFin())){
-                return true;}
-        }
-
-        return false;
+        return inicioA.isBefore(finB) && inicioB.isBefore(finA);
     }
 
-     */
     public long calcularValor(){
         long total = 0;
         long base = 0;
         long descuento = 0;
         base =servicio.tarifa();
         long recargo =0;
-        if (fecha_Y_Hora_Reserva.get(ChronoField.DAY_OF_WEEK)==6||fecha_Y_Hora_Reserva.get(ChronoField.DAY_OF_WEEK)==7 ||fecha_Y_Hora_Reserva.getHour()>=18){
+        if (fecha_Y_Hora_Reserva.get(ChronoField.DAY_OF_WEEK)==6||
+                fecha_Y_Hora_Reserva.get(ChronoField.DAY_OF_WEEK)==7 ||fecha_Y_Hora_Reserva.getHour()>=18){
             recargo = (servicio.tarifa()*10)/100;
         }
         base += recargo;

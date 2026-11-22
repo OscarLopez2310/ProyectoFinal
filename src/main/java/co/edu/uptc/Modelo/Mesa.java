@@ -1,21 +1,21 @@
 package co.edu.uptc.Modelo;
 public class Mesa {//Terminada
-    private String idmesa;
+    private String idMesa;
     private int capacidad;
 
-    public Mesa(String idmesa, int capacidad) {
-        if (idmesa==null|| idmesa.isBlank()){
+    public Mesa(String idMesa, int capacidad) {
+        if (idMesa==null|| idMesa.isBlank()){
             throw new DatoInvalidoException("Faltan datos de la mesa");
         }
         if (capacidad<1){
             throw new DatoInvalidoException("La capacidad minima debe ser mayor de cero");
         }
-        this.idmesa = idmesa;
+        this.idMesa = idMesa;
         this.capacidad = capacidad;
     }
 
-    public String getIdmesa() {
-        return idmesa;
+    public String getIdMesa() {
+        return idMesa;
     }
 
     public int getCapacidad() {
@@ -23,6 +23,6 @@ public class Mesa {//Terminada
     }
 
     public String toString(){
-        return "Mesa: " + idmesa + " | "+" capacidad: " + capacidad;
+        return "Mesa: " + idMesa + " | "+" capacidad: " + capacidad;
     }
 }

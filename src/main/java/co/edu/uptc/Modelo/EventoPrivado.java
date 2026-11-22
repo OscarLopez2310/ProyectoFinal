@@ -33,8 +33,8 @@ public class EventoPrivado extends Servicio implements Contratable { //Terminada
     }
 
     @Override
-    public String tipo(){
-        return "EVENTO, "+ tipo.getDescripcion()+", "+ getPersonas();
+    public String tipo() {
+        return "EVENTO, " + tipo.name() + ", " + getPersonas();
     }
 
 }

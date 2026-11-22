@@ -3,6 +3,7 @@ public class CenaCarta extends Servicio{//Terminada
 
     private static final int DURACION = 120;
     private static final long TARIFA_BASE = 55000;
+
     public CenaCarta(int personas) {
         super(personas, DURACION);
     }

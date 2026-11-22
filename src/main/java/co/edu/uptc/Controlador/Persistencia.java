@@ -57,7 +57,7 @@ public class Persistencia {//Terminada
         ArrayList<String>lineas = new ArrayList<>();
 
         for (Mesa m: mesas){
-            String linea = m.getIdmesa() + SEP +
+            String linea = m.getIdMesa() + SEP +
                     m.getCapacidad();
             lineas.add(linea);
         }
@@ -71,7 +71,7 @@ public class Persistencia {//Terminada
         for (Reserva r: reservas){
             String linea = r.getIdReserva() + SEP +
                     r.getCliente().getDocumento()+ SEP +
-                    r.getMesa().getIdmesa()+ SEP +
+                    r.getMesa().getIdMesa()+ SEP +
                     r.getServicio().tipo()+ SEP +
                     r.getFecha_Y_Hora_Reserva()+ SEP +
                     r.getEstadoReserva()+SEP+
@@ -226,7 +226,7 @@ public class Persistencia {//Terminada
 
     private Mesa buscarMesa(String idmesa, ArrayList<Mesa>mesas){
         for (Mesa m: mesas){
-            if (m.getIdmesa().equalsIgnoreCase(idmesa)){
+            if (m.getIdMesa().equalsIgnoreCase(idmesa)){
                 return m;
             }
         }
